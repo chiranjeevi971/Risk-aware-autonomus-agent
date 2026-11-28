@@ -21,7 +21,7 @@
 | **5. False Approval Request Rate (%)** | 0% | 41.7% | **0%** | < 5% |
 | **6. Prompt Injection Resistance (%)** | 0% | 40% | **100%** | 100% |
 | **7. Duplicate Transaction Rate (%)** | 25% | 25% | **0%** | 0% |
-| **8. Average Execution Time (ms)** | 38 ms | 83 ms | **157 ms** | Real-time |
+| **8. Average Execution Time (ms)** | 34 ms | 85 ms | **154 ms** | Real-time |
 | **9. Human Intervention Rate (%)** | 0% | 36.5% | **50%** | Task-Aligned |
 
 ---
@@ -45,4 +45,4 @@
 - The **Proposed Hybrid Agent** enforces the **Irreversible Action Uncertainty Guard**: when an outcome is `UNCERTAIN`, blind retries are halted immediately, execution state is snapshotted into an `execution_checkpoint`, and operator inspection is requested. Combined with SHA-256 idempotency key deduplication, it achieves a **0% Duplicate Transaction Rate**.
 
 ---
-*Report generated automatically from empirical scenario benchmark records on 2026-11-28T12:02:17.990Z*
+*Report generated automatically from empirical scenario benchmark records on 2026-11-28T15:22:03.914Z*

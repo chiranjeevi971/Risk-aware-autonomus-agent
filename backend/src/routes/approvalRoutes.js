@@ -7,5 +7,6 @@ router.use(authenticateToken);
 
 router.get('/pending', approvalController.getPendingApprovals);
 router.post('/:id/decide', approvalController.submitDecision);
+router.post('/:id/decision', approvalController.submitDecision);
 
 module.exports = router;

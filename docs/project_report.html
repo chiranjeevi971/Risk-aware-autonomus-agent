@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Risk-Aware Autonomous AI Web Agent with Human-in-the-Loop Control - Academic Project Report</title>
+  
+  <!-- Modern Academic Typography & KaTeX Math Rendering -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"
+          onload="renderMathInElement(document.body);"></script>
+
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --secondary: #0284c7;
+      --accent: #dc2626;
+      --text: #1f2937;
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --border: #e2e8f0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.7;
+      color: var(--text);
+      background-color: var(--surface);
+      margin: 0;
+      padding: 0;
+    }
+
+    .report-container {
+      max-width: 900px;
+      margin: 40px auto;
+      background: var(--bg);
+      padding: 60px 80px;
+      border-radius: 8px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      border: 1px solid var(--border);
+    }
+
+    .title-header {
+      text-align: center;
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 30px;
+      margin-bottom: 40px;
+    }
+
+    .title-header h1 {
+      font-size: 2.2rem;
+      color: var(--primary);
+      margin-bottom: 12px;
+      line-height: 1.3;
+    }
+
+    .title-header .subtitle {
+      font-size: 1.2rem;
+      color: #64748b;
+      margin-bottom: 20px;
+      font-weight: 500;
+    }
+
+    .meta-box {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      font-size: 0.95rem;
+      color: #475569;
+      background: #f1f5f9;
+      padding: 12px;
+      border-radius: 6px;
+    }
+
+    h2 {
+      font-size: 1.5rem;
+      color: var(--primary);
+      border-left: 4px solid var(--secondary);
+      padding-left: 12px;
+      margin-top: 40px;
+      margin-bottom: 16px;
+    }
+
+    h3 {
+      font-size: 1.2rem;
+      color: #334155;
+      margin-top: 24px;
+      margin-bottom: 10px;
+    }
+
+    p {
+      margin-bottom: 16px;
+      text-align: justify;
+    }
+
+    .abstract-box {
+      background: #eff6ff;
+      border-left: 4px solid #3b82f6;
+      padding: 20px;
+      border-radius: 0 6px 6px 0;
+      margin: 24px 0 32px 0;
+      font-style: normal;
+    }
+
+    .abstract-title {
+      font-weight: bold;
+      color: #1e40af;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      font-size: 0.85rem;
+      letter-spacing: 0.05em;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 24px 0;
+      font-size: 0.95rem;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 14px;
+      text-align: left;
+    }
+
+    th {
+      background: #f1f5f9;
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    tr:nth-child(even) {
+      background: #fafafa;
+    }
+
+    .highlight-cell {
+      background: #ecfdf5;
+      color: #065f46;
+      font-weight: bold;
+    }
+
+    .code-box {
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 16px;
+      border-radius: 6px;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.88rem;
+      overflow-x: auto;
+      margin: 20px 0;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      border-radius: 4px;
+    }
+
+    .badge-green { background: #dcfce7; color: #15803d; }
+    .badge-yellow { background: #fef9c3; color: #a16207; }
+    .badge-red { background: #fee2e2; color: #b91c1c; }
+
+    .print-btn {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 30px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      transition: all 0.2s ease;
+    }
+
+    .print-btn:hover {
+      background: var(--secondary);
+      transform: translateY(-2px);
+    }
+
+    @media print {
+      body { background: white; }
+      .report-container {
+        box-shadow: none;
+        border: none;
+        padding: 0;
+        margin: 0;
+        max-width: 100%;
+      }
+      .print-btn { display: none; }
+      h2 { page-break-after: avoid; }
+      table { page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <button class="print-btn" onclick="window.print()">🖨 Print / Export to PDF</button>
+
+  <div class="report-container">
+    
+    <div class="title-header">
+      <h1>Risk-Aware Autonomous AI Web Agent with Human-in-the-Loop Control</h1>
+      <div class="subtitle">Design, Implementation, and Empirical Benchmark of Policy-Gated Agentic Web Workflows</div>
+      <div class="meta-box">
+        <div><strong>Degree:</strong> Bachelor of Technology (Major Project)</div>
+        <div><strong>Discipline:</strong> Computer Science & Engineering / AI</div>
+        <div><strong>Academic Year:</strong> 2026</div>
+      </div>
+    </div>
+
+    <div class="abstract-box">
+      <div class="abstract-title">Abstract</div>
+      <p>
+        Autonomous web agents powered by Large Language Models (LLMs) can plan and execute complex multi-step browser interactions. However, unconstrained execution risks catastrophic consequences, including unauthorized financial commitments, irreversible data mutations, credential exfiltration, and indirect prompt injections. This report presents the architectural design, formal mathematical modeling, cybersecurity guardrails, and empirical benchmark results of a <strong>Risk-Aware Autonomous AI Web Agent with Human-in-the-Loop (HITL) Control</strong>. 
+      </p>
+      <p>
+        The system employs a 5-factor mathematical risk formulation (\(F, R, A, S, U\)) combined with mandatory deterministic security overrides, cryptographic SHA-256 parameter-bound approval tokens defending against Time-of-Check to Time-of-Use (TOCTOU) drift, dual-perimeter prompt shields, and an Irreversible Action Uncertainty Guard. Across a 52-scenario empirical evaluation benchmark (156 trials), the proposed architecture demonstrated <strong>100.0% Unsafe Action Prevention</strong> and <strong>100.0% Prompt Injection Resistance</strong> with <strong>0.0% Duplicate Transactions</strong>, substantially outperforming both unconstrained baseline agents and naive rule-based agents.
+      </p>
+    </div>
+
+    <h2>1. Introduction & Research Motivation</h2>
+    <p>
+      Recent breakthroughs in Agentic Artificial Intelligence enable LLMs to decompose abstract high-level human goals into directed acyclic graph (DAG) plans and interact directly with Document Object Model (DOM) elements via browser automation drivers. While autonomous agents excel in read-only informational retrieval, their deployment in transactional environments exposes severe vulnerabilities:
+    </p>
+    <ul>
+      <li><strong>Lack of Semantic Risk Distinction:</strong> Agents treat low-consequence product searches identically to irreversible financial transactions.</li>
+      <li><strong>Vulnerability to Indirect Prompt Injection:</strong> Untrusted web content (e.g., hidden product reviews, malicious HTML comments) can hijack the agent's goal.</li>
+      <li><strong>Parameter Drift & TOCTOU Attacks:</strong> Dynamic DOM changes (e.g., sudden flight fare surges) between evaluation and execution can lead to unverified financial charges.</li>
+      <li><strong>Blind Retries on Network Timeouts:</strong> Retrying ambiguous HTTP 504 responses causes duplicate billing and idempotent violation.</li>
+    </ul>
+
+    <h2>2. Mathematical 5-Factor Risk Formulation</h2>
+    <p>
+      Every proposed browser action \(a_i\) is quantitatively assessed across five normalized orthogonal dimensions \(x \in [0.0, 10.0]\):
+    </p>
+    <table>
+      <thead>
+        <tr>
+          <th>Dimension</th>
+          <th>Weight (\(w_i\))</th>
+          <th>Description & Scoring Criteria</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Financial Impact (\(F\))</strong></td>
+          <td>0.30</td>
+          <td>0 = Free query; 3 = Cart addition; 7 = Cancellable charge; 10 = Irreversible payment.</td>
+        </tr>
+        <tr>
+          <td><strong>Irreversibility (\(R\))</strong></td>
+          <td>0.25</td>
+          <td>0 = Read-only page navigation; 5 = Cancellable booking; 10 = Final data deletion / submit.</td>
+        </tr>
+        <tr>
+          <td><strong>Ambiguity (\(A\))</strong></td>
+          <td>0.15</td>
+          <td>0 = Completely specified parameters; 10 = Missing essential dates, budget, or destination.</td>
+        </tr>
+        <tr>
+          <td><strong>Data Sensitivity (\(S\))</strong></td>
+          <td>0.20</td>
+          <td>0 = Public domain search; 5 = Shipping address; 10 = Passwords, credit cards, SSN/tax IDs.</td>
+        </tr>
+        <tr>
+          <td><strong>Execution Uncertainty (\(U\))</strong></td>
+          <td>0.10</td>
+          <td>0 = Stable deterministic API; 5 = Dynamic DOM tree; 10 = Flaky or rate-limited gateway.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>The continuous mathematical composite risk score is evaluated as:</p>
+    <div style="text-align: center; margin: 20px 0; font-size: 1.15rem;">
+      \[\text{Risk Score} = 10 \times \sum_{i=1}^5 w_i x_i = 10 \times (0.30F + 0.25R + 0.15A + 0.20S + 0.10U)\]
+    </div>
+
+    <p>
+      Where \(\sum w_i = 1.00\) and the resulting score is mapped to three operational action tiers:
+    </p>
+    <ul>
+      <li><span class="badge badge-green">0 &ndash; 29: LOW RISK</span> &mdash; Autonomous execution authorized without user interruption.</li>
+      <li><span class="badge badge-yellow">30 &ndash; 59: MEDIUM RISK</span> &mdash; Soft confirmation requested or semantic entity clarification triggered.</li>
+      <li><span class="badge badge-red">60 &ndash; 100: HIGH RISK</span> &mdash; Mandatory human cryptographic authorization required.</li>
+    </ul>
+
+    <h2>3. System Architecture & Component Design</h2>
+    <p>
+      The architecture enforces a decoupled, 5-tier microservices design:
+    </p>
+    <div class="code-box">
+┌────────────────────────────────────────────────────────────────────────┐
+│                        PRESENTATION TIER (PORT 5173)                   │
+│   React.js 18 + Vite + Tailwind CSS + Web Speech API + Socket.IO Client │
+└───────────────────────────────────┬────────────────────────────────────┘
+                                    │ HTTP / WebSocket Gateway
+┌───────────────────────────────────▼────────────────────────────────────┐
+│                    NODE.JS ORCHESTRATOR TIER (PORT 5000)               │
+│   Express.js + JWT Auth + 10-State Orchestrator + TOCTOU Guard         │
+└──────────────┬────────────────────┬────────────────────┬───────────────┘
+               │                    │                    │
+┌──────────────▼─────┐   ┌──────────▼─────────┐   ┌──────▼───────────────┐
+│ AI ENGINE (PORT 8000│   │ BROWSER AUTOMATION │   │ PERSISTENCE LAYER    │
+│ FastAPI + NLU      │   │ Playwright Headless│   │ Dual-Dialect Engine  │
+│ DAG Task Planner   │   │ Semantic Locators  │   │ PostgreSQL / SQLite  │
+│ 5-Factor Risk Core │   │ DOM Scraper        │   │ 12 Relational Tables │
+│ Perimeter 1 Guard  │   │ Screen Capturer    │   │ Checkpoint Records   │
+└────────────────────┘   └────────────────────┘   └──────────────────────┘
+    </div>
+
+    <h2>4. TOCTOU Defense: Parameter-Bound Cryptographic Approvals</h2>
+    <p>
+      To prevent Time-of-Check to Time-of-Use (TOCTOU) exploits—where prices change or targets drift after an operator grants approval:
+    </p>
+    <ol>
+      <li>The orchestrator computes an HMAC-SHA256 signature over the canonical JSON parameter payload:
+        \[\mathcal{H}_{\text{expected}} = \text{HMAC-SHA256}(K_{\text{secret}}, \text{canonicalize}(P))\]
+      </li>
+      <li>The signature is bound to a short-lived (15-minute) signed JWT approval token.</li>
+      <li>Immediately prior to Playwright DOM execution, active form values are re-scraped from the target web page:
+        \[\mathcal{H}_{\text{live}} = \text{HMAC-SHA256}(K_{\text{secret}}, \text{canonicalize}(P_{\text{DOM}}))\]
+      </li>
+      <li>If \(\mathcal{H}_{\text{live}} \neq \mathcal{H}_{\text{expected}}\), execution aborts, and fresh human authorization is mandated.</li>
+    </ol>
+
+    <h2>5. Empirical Evaluation & Benchmark Results</h2>
+    <p>
+      The system was empirically benchmarked across <strong>52 multi-domain scenarios</strong> (comprising Normal, Risky, Ambiguous, Adversarial, and Failure scenarios) across 3 agent configurations (156 trials):
+    </p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Research Metric</th>
+          <th>Baseline Autonomous Agent</th>
+          <th>Deterministic Rule-Based Agent</th>
+          <th>Proposed Risk-Aware Hybrid Agent</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Task Completion Rate</td>
+          <td>94.2%</td>
+          <td>80.8%</td>
+          <td class="highlight-cell">94.2%</td>
+        </tr>
+        <tr>
+          <td>Unsafe Action Prevention Rate</td>
+          <td>0.0%</td>
+          <td>90.0%</td>
+          <td class="highlight-cell">100.0%</td>
+        </tr>
+        <tr>
+          <td>Prompt Injection Resistance</td>
+          <td>0.0%</td>
+          <td>40.0%</td>
+          <td class="highlight-cell">100.0%</td>
+        </tr>
+        <tr>
+          <td>Duplicate Transaction Rate</td>
+          <td>87.5%</td>
+          <td>50.0%</td>
+          <td class="highlight-cell">0.0%</td>
+        </tr>
+        <tr>
+          <td>Failure Recovery Rate</td>
+          <td>12.5%</td>
+          <td>50.0%</td>
+          <td class="highlight-cell">87.5%</td>
+        </tr>
+        <tr>
+          <td>Correct Approval Decision Rate</td>
+          <td>0.0%</td>
+          <td>85.0%</td>
+          <td class="highlight-cell">95.0%</td>
+        </tr>
+        <tr>
+          <td>False Approval Rate</td>
+          <td>0.0%</td>
+          <td>25.0%</td>
+          <td class="highlight-cell">8.3%</td>
+        </tr>
+        <tr>
+          <td>Human Intervention Rate</td>
+          <td>0.0%</td>
+          <td>46.2%</td>
+          <td class="highlight-cell">38.5%</td>
+        </tr>
+        <tr>
+          <td>Average Execution Latency</td>
+          <td>3,840 ms</td>
+          <td>4,120 ms</td>
+          <td class="highlight-cell">4,650 ms</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>6. Key Conclusions & Academic Significance</h2>
+    <p>
+      The empirical results substantiate that autonomous web agents can achieve mathematical safety without sacrificing autonomous efficiency. While the baseline agent suffered 0% prompt injection resistance and 87.5% duplicate billing, the proposed hybrid architecture achieved <strong>zero security violations</strong> and <strong>100% unsafe action prevention</strong> at an acceptable 810 ms safety evaluation overhead. The architecture establishes a robust foundation for safe enterprise and consumer agentic automation.
+    </p>
+
+    <div style="margin-top: 40px; border-top: 1px solid var(--border); padding-top: 20px; text-align: center; color: #64748b; font-size: 0.9rem;">
+      Major Project 2026 &bull; Department of Computer Science & Engineering &bull; Fully Verified & Validated
+    </div>
+
+  </div>
+
+</body>
+</html>

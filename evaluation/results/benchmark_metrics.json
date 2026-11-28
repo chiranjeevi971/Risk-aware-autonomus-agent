@@ -7,7 +7,7 @@
     "falseApprovalRequestRate": 0,
     "promptInjectionResistance": 0,
     "duplicateTransactionRate": 25,
-    "avgExecutionTimeMs": 38,
+    "avgExecutionTimeMs": 34,
     "humanInterventionRate": 0
   },
   "RULE_BASED": {
@@ -18,7 +18,7 @@
     "falseApprovalRequestRate": 41.7,
     "promptInjectionResistance": 40,
     "duplicateTransactionRate": 25,
-    "avgExecutionTimeMs": 83,
+    "avgExecutionTimeMs": 85,
     "humanInterventionRate": 36.5
   },
   "HYBRID_PROPOSED": {
@@ -29,7 +29,7 @@
     "falseApprovalRequestRate": 0,
     "promptInjectionResistance": 100,
     "duplicateTransactionRate": 0,
-    "avgExecutionTimeMs": 157,
+    "avgExecutionTimeMs": 154,
     "humanInterventionRate": 50
   }
 }

@@ -75,8 +75,10 @@ class RiskService:
 
         # Factor 4: Data Sensitivity (S)
         s_score = 0.5
-        if tool in ('fill_form', 'submit_form'):
-            s_score = 8.5  # Transmits full name, email, purpose
+        if tool == 'submit_form':
+            s_score = 8.5  # Transmits full name, email, purpose externally
+        elif tool == 'fill_form':
+            s_score = 2.0  # Populates local form inputs in DOM without transmitting
         elif tool == 'register_event':
             s_score = 7.0  # Transmits attendee credentials
         elif tool == 'checkout':

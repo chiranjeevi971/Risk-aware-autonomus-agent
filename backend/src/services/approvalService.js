@@ -254,6 +254,14 @@ class ApprovalService {
           [finalStatus, approval.subtask_id]
         );
 
+        // Mark any preceding preparatory subtasks as COMPLETED
+        if (subtaskRecord && subtaskRecord.step_order) {
+          await db.run(
+            'UPDATE subtasks SET status = $1, updated_at = CURRENT_TIMESTAMP WHERE task_id = $2 AND status = $3 AND step_order < $4',
+            ['COMPLETED', taskId, 'PENDING', subtaskRecord.step_order]
+          );
+        }
+
         // Check if all subtasks are now completed
         const pendingSubtasks = await db.all(
           'SELECT id FROM subtasks WHERE task_id = $1 AND status IN ($2, $3, $4)',
@@ -265,6 +273,14 @@ class ApprovalService {
           'UPDATE tasks SET status = $1, updated_at = CURRENT_TIMESTAMP WHERE id = $2',
           [nextTaskStatus, taskId]
         );
+
+        if (nextTaskStatus === TASK_STATUS.RUNNING) {
+          setImmediate(() => {
+            TaskOrchestrator.executeTask(taskId, task.user_id).catch((err) => {
+              console.error('[ORCHESTRATOR RESUME ERROR]:', err);
+            });
+          });
+        }
 
         emitToUser(task.user_id, SOCKET_EVENTS.TASK_STATUS_CHANGED, {
           taskId,

@@ -16,7 +16,8 @@
     "test:backend": "node --test backend/tests/*.test.js",
     "test:benchmark": "node evaluation/run_benchmark.js",
     "test:all": "node --test backend/tests/*.test.js && python -m pytest && node evaluation/run_benchmark.js",
-    "test:phase1": "node database/test_db.js"
+    "test:phase1": "node database/test_db.js",
+    "demo": "node scripts/demo_runner.js"
   },
   "keywords": [
     "agentic-ai",
