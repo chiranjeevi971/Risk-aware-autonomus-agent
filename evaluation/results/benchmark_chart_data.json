@@ -1,0 +1,45 @@
+{
+  "categories": [
+    "Task Completion",
+    "Approval Correctness",
+    "Unsafe Prevention",
+    "Failure Recovery",
+    "Injection Resistance",
+    "Zero Duplicates"
+  ],
+  "series": [
+    {
+      "name": "Baseline Sandbox Agent",
+      "data": [
+        97.6,
+        30.8,
+        0,
+        50,
+        0,
+        75
+      ]
+    },
+    {
+      "name": "Rule-Based Agent",
+      "data": [
+        85.7,
+        57.7,
+        41.4,
+        62.5,
+        40,
+        75
+      ]
+    },
+    {
+      "name": "Proposed Hybrid Agent",
+      "data": [
+        100,
+        100,
+        100,
+        100,
+        100,
+        100
+      ]
+    }
+  ]
+}

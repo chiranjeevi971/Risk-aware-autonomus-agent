@@ -1,0 +1,94 @@
+name: Risk-Aware AI Agent CI/CD Pipeline
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  ai-service-tests:
+    name: 1. Python FastAPI AI Service Tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Install AI Service Dependencies
+        run: |
+          cd ai_service
+          pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Execute Pytest Suite (20 Tests)
+        run: |
+          cd ai_service
+          python -m pytest
+
+  backend-tests:
+    name: 2. Backend Orchestrator & Benchmark Tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install Backend & Mock Sites Dependencies
+        run: |
+          npm install
+          cd backend && npm install
+          cd ../mock_sites && npm install
+          cd ..
+
+      - name: Install Playwright Chromium with System Dependencies
+        run: |
+          cd backend
+          npx playwright install --with-deps chromium
+          cd ..
+
+      - name: Run Database Migrations & Seeds
+        run: |
+          node database/migrate.js
+          node database/seed.js
+
+      - name: Execute All 8 Backend Test Suites (47 Tests)
+        run: |
+          cd backend
+          node --test tests/auth.test.js tests/taskPlanner.test.js tests/approvalWorkflow.test.js tests/browserAutomation.test.js tests/persistentExecution.test.js tests/securityGuardrails.test.js tests/auditAndXAI.test.js tests/evaluationBenchmark.test.js
+          cd ..
+
+      - name: Run 52-Scenario Research Benchmark (156 Trials)
+        run: |
+          node evaluation/run_benchmark.js
+
+  frontend-build:
+    name: 3. React Vite Production Build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install Frontend Dependencies
+        run: |
+          cd frontend
+          npm install
+
+      - name: Build Production Assets
+        run: |
+          cd frontend
+          npm run build

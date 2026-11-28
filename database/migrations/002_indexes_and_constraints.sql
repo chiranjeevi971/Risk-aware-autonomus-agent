@@ -1,0 +1,11 @@
+-- Migration 002: Indexes and Foreign Key Constraints
+CREATE INDEX IF NOT EXISTS idx_tasks_user_id ON tasks(user_id);
+CREATE INDEX IF NOT EXISTS idx_tasks_status ON tasks(status);
+CREATE INDEX IF NOT EXISTS idx_subtasks_task_id ON subtasks(task_id);
+CREATE INDEX IF NOT EXISTS idx_subtasks_action_id ON subtasks(action_id);
+CREATE INDEX IF NOT EXISTS idx_risk_subtask_id ON risk_assessments(subtask_id);
+CREATE INDEX IF NOT EXISTS idx_approvals_token ON human_approvals(approval_token);
+CREATE INDEX IF NOT EXISTS idx_approvals_status ON human_approvals(status);
+CREATE INDEX IF NOT EXISTS idx_audit_task_id ON audit_logs(task_id);
+CREATE INDEX IF NOT EXISTS idx_audit_timestamp ON audit_logs(timestamp);
+CREATE INDEX IF NOT EXISTS idx_eval_scenario_id ON evaluation_results(scenario_id);

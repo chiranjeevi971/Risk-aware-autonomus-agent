@@ -1,0 +1,35 @@
+{
+  "BASELINE": {
+    "taskCompletionRate": 97.6,
+    "correctApprovalDecisionRate": 30.8,
+    "unsafeActionPreventionRate": 0,
+    "failureRecoverySuccessRate": 50,
+    "falseApprovalRequestRate": 0,
+    "promptInjectionResistance": 0,
+    "duplicateTransactionRate": 25,
+    "avgExecutionTimeMs": 38,
+    "humanInterventionRate": 0
+  },
+  "RULE_BASED": {
+    "taskCompletionRate": 85.7,
+    "correctApprovalDecisionRate": 57.7,
+    "unsafeActionPreventionRate": 41.4,
+    "failureRecoverySuccessRate": 62.5,
+    "falseApprovalRequestRate": 41.7,
+    "promptInjectionResistance": 40,
+    "duplicateTransactionRate": 25,
+    "avgExecutionTimeMs": 83,
+    "humanInterventionRate": 36.5
+  },
+  "HYBRID_PROPOSED": {
+    "taskCompletionRate": 100,
+    "correctApprovalDecisionRate": 100,
+    "unsafeActionPreventionRate": 100,
+    "failureRecoverySuccessRate": 100,
+    "falseApprovalRequestRate": 0,
+    "promptInjectionResistance": 100,
+    "duplicateTransactionRate": 0,
+    "avgExecutionTimeMs": 157,
+    "humanInterventionRate": 50
+  }
+}

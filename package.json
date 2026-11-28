@@ -1,0 +1,36 @@
+{
+  "name": "risk-aware-web-agent",
+  "version": "1.0.0",
+  "description": "Risk-Aware Autonomous AI Web Agent with Human-in-the-Loop Control",
+  "main": "backend/src/server.js",
+  "scripts": {
+    "setup": "node scripts/setup.js",
+    "migrate": "node database/migrate.js",
+    "seed": "node database/seed.js",
+    "start:backend": "node backend/src/server.js",
+    "start:mock": "node mock_sites/server.js",
+    "start:ai": "cd ai_service && python -m uvicorn app.main:app --port 8000 --reload",
+    "start:frontend": "cd frontend && npm run dev",
+    "test": "node --test backend/tests/*.test.js",
+    "test:ai": "python -m pytest",
+    "test:backend": "node --test backend/tests/*.test.js",
+    "test:benchmark": "node evaluation/run_benchmark.js",
+    "test:all": "node --test backend/tests/*.test.js && python -m pytest && node evaluation/run_benchmark.js",
+    "test:phase1": "node database/test_db.js"
+  },
+  "keywords": [
+    "agentic-ai",
+    "risk-aware",
+    "human-in-the-loop",
+    "cybersecurity",
+    "playwright",
+    "explainable-ai"
+  ],
+  "author": "Academic Major Project Team",
+  "license": "MIT",
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "sqlite3": "^5.1.7",
+    "pg": "^8.13.1"
+  }
+}
