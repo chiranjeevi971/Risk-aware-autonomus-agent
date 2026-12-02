@@ -64,7 +64,19 @@ jobs:
       - name: Execute All 8 Backend Test Suites (47 Tests)
         run: |
           cd backend
-          node --test tests/auth.test.js tests/taskPlanner.test.js tests/approvalWorkflow.test.js tests/browserAutomation.test.js tests/persistentExecution.test.js tests/securityGuardrails.test.js tests/auditAndXAI.test.js tests/evaluationBenchmark.test.js
+          for suite in \
+            tests/auth.test.js \
+            tests/taskPlanner.test.js \
+            tests/approvalWorkflow.test.js \
+            tests/browserAutomation.test.js \
+            tests/persistentExecution.test.js \
+            tests/securityGuardrails.test.js \
+            tests/auditAndXAI.test.js \
+            tests/evaluationBenchmark.test.js
+          do
+            echo "=== Running $suite ==="
+            node --test "$suite" || exit 1
+          done
           cd ..
 
       - name: Run 52-Scenario Research Benchmark (156 Trials)

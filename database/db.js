@@ -19,6 +19,7 @@ class SQLiteAdapter {
     this.dbPath = dbPath;
     this.dialect = 'sqlite';
     this.db = new sqlite3.Database(dbPath);
+    this.db.configure('busyTimeout', 15000);
     // Enable WAL mode and foreign keys
     this.db.run('PRAGMA foreign_keys = ON;');
     this.db.run('PRAGMA journal_mode = WAL;');
